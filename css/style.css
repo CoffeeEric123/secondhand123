@@ -1,0 +1,1061 @@
+
+/* THE SECOND HAND ILLUSION — shared stylesheet */
+
+:root {
+    /* Central variables keep all six pages consistent with the brand guide. */
+    --charcoal: #1a1a1a;
+    --beige: #d8d2c5;
+    --olive: #5e634b;
+    --silver: #a7adb3;
+    --red: #862c26;
+    --olive-dark: #3c3f2f;
+    --paper: #edeae4;
+    --muted: #434343;
+    --line: #5e634b;
+
+    --serif: 'Didot', 'Bodoni 72', 'Bodoni MT', Georgia, serif;
+    --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+    --page: min(88%, 1440px);
+}
+
+/* Border-box includes padding in widths; rem units respect browser font preferences. */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 8rem;
+    background: var(--beige);
+}
+
+body {
+    margin: 0;
+    color: var(--charcoal);
+    background: var(--beige);
+    font: 1rem/1.65 var(--sans);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img,
+video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Didot creates the editorial identity, while Helvetica Neue improves body text readability. */
+
+h1,
+h2,
+h3,
+p,
+figure {
+    margin: 0;
+}
+
+h1,
+h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -.035em;
+    overflow-wrap: anywhere;
+}
+
+h1 {
+    font-size: clamp(2.25rem, 5vw, 4rem);
+}
+
+h2 {
+    font-size: clamp(2rem, 4.6vw, 4rem);
+    margin-bottom: 1.25rem;
+}
+
+h3 {
+    font: 500 clamp(1.2rem, 2vw, 1.65rem)/1.3 var(--sans);
+    margin-bottom: .7rem;
+    overflow-wrap: anywhere;
+}
+
+p {
+    max-width: 70ch;
+    margin-bottom: 1rem;
+}
+
+em {
+    color: var(--red);
+    font-weight: 400;
+}
+
+small {
+    font-size: .8125rem;
+}
+
+.mono,
+.micro,
+.eyebrow,
+.edition {
+    font: .8125rem/1.5 var(--sans);
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.dot {
+    display: inline-block;
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: var(--red);
+    margin-right: .35rem;
+}
+
+/* A two-tone focus ring remains visible on light and dark surfaces. */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+video:focus-visible {
+    outline: 2px solid var(--charcoal);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--paper);
+}
+
+.skip {
+    position: absolute;
+    left: -9999px;
+}
+
+.skip:focus {
+    position: fixed;
+    left: .75rem;
+    top: .75rem;
+    z-index: 300;
+    background: var(--paper);
+    color: var(--charcoal);
+    padding: .75rem;
+}
+
+#progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 0;
+    background: var(--red);
+    z-index: 200;
+    pointer-events: none;
+}
+
+/* The navigation stays visible on desktop; a compact menu replaces it on tablets. */
+
+.header {
+    position: sticky;
+    top: .5rem;
+    z-index: 50;
+    width: var(--page);
+    margin: 1.25rem auto 0;
+    padding: .75rem clamp(1rem, 2.5vw, 2rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: var(--beige);
+    border: 1px solid var(--line);
+}
+
+.brand {
+    font: 400 clamp(1.05rem, 1.8vw, 1.5rem)/1.15 var(--serif);
+    letter-spacing: -.025em;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.brand span,
+.accent {
+    color: var(--red);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(.65rem, 1.4vw, 1.5rem);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .5rem 0;
+    white-space: nowrap;
+    font-size: .9375rem;
+}
+
+/* The underline and font weight identify the current page without relying only on colour. */
+
+.nav a::after {
+    content: '';
+    position: absolute;
+    bottom: .25rem;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .2s ease;
+}
+
+.nav a.active,
+.nav a:hover {
+    color: var(--red);
+}
+
+.nav a.active {
+    font-weight: 600;
+}
+
+.nav a.active::after,
+.nav a:hover::after {
+    transform: scaleX(1);
+}
+
+.edition {
+    white-space: nowrap;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+/* Grid keeps the title, image and call to action in separate areas, avoiding overlap. */
+
+.hero {
+    width: var(--page);
+    margin: 0 auto 2.5rem;
+    padding: clamp(1rem, 2.5vw, 2rem) 0;
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 1.25fr);
+    gap: 1.25rem clamp(1rem, 3vw, 3rem);
+}
+
+.hero-content {
+    display: contents;
+}
+
+.hero-kicker {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: 0;
+    max-width: none;
+}
+
+.hero h1 {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: clamp(2.5rem, 5.6vw, 4.75rem);
+    margin: 0;
+}
+
+.hero-frame {
+    grid-column: 1;
+    grid-row: 3;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--paper);
+    aspect-ratio: 3 / 2;
+}
+
+.hero-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 65% 50%;
+}
+
+.hero-sub {
+    grid-column: 1;
+    grid-row: 4;
+    font: 400 clamp(1.65rem, 3vw, 2.5rem)/1.15 var(--serif);
+    letter-spacing: -.025em;
+    margin: 0;
+}
+
+.hero-sub em {
+    color: var(--red);
+}
+
+.hero-aside {
+    grid-column: 2;
+    grid-row: 3 / 5;
+    align-self: end;
+    min-width: 0;
+}
+
+.hero-aside p {
+    margin-bottom: 1rem;
+}
+
+.hero-index {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem;
+    border-top: 1px solid var(--line);
+    padding-top: .75rem;
+}
+
+.hero-shade {
+    display: none;
+}
+
+/* 44px targets make buttons easier to use with touch or a mouse. */
+
+.cta,
+.btn,
+.button,
+.backtop,
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    min-height: 44px;
+    max-width: 100%;
+    padding: .7rem 1.15rem;
+    border: 1px solid var(--charcoal);
+    border-radius: 0;
+    background: var(--charcoal);
+    color: var(--beige);
+    font: 500 .9375rem/1.4 var(--sans);
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    transition: background-color .2s, color .2s;
+}
+
+.cta,
+.btn,
+.button,
+.backtop {
+    border-radius: 99px;
+}
+
+.cta:hover,
+.btn:hover,
+.button:hover,
+.backtop:hover,
+button:hover {
+    background: var(--silver);
+    color: var(--charcoal);
+}
+
+.menu-toggle {
+    display: none;
+}
+
+/* Keep the slogan static and wrapping instead of moving continuously without a pause control. */
+
+.ticker {
+    width: var(--page);
+    margin: 0 auto;
+    padding: .85rem 1rem;
+    border-block: 1px solid var(--line);
+    color: var(--olive-dark);
+    font: .8125rem/1.65 var(--sans);
+    letter-spacing: .1em;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.ticker span {
+    display: inline;
+}
+
+/* Editorial spacing and flexible columns preserve the visual hierarchy. */
+
+.manifesto {
+    width: var(--page);
+    margin: 0 auto;
+    padding: clamp(3rem, 8vw, 7rem) 0;
+}
+
+.manifesto h2 {
+    font-size: clamp(2.5rem, 5.5vw, 4rem);
+    margin-bottom: 1.5rem;
+}
+
+.manifesto p:not(.mono) {
+    max-width: 65ch;
+}
+
+.exhibit {
+    width: var(--page);
+    margin: 0 auto clamp(3rem, 7vw, 6rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+    gap: clamp(1.5rem, 5vw, 4rem);
+    align-items: center;
+}
+
+.exhibit img {
+    width: 100%;
+    height: auto;
+}
+
+/* Each chapter link has its own number, title and arrow column. */
+
+.chapter-list {
+    width: var(--page);
+    margin: 0 auto clamp(3rem, 7vw, 6rem);
+}
+
+.chapter-list a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(.7rem, 3vw, 2rem);
+    border-top: 1px solid var(--line);
+    padding: 1.25rem .6rem;
+    min-height: 44px;
+    transition: background-color .2s, color .2s;
+}
+
+.chapter-list a:last-child {
+    border-bottom: 1px solid var(--line);
+}
+
+.chapter-list a span {
+    font: 400 clamp(1.5rem, 4vw, 3.5rem)/1.15 var(--serif);
+    letter-spacing: -.025em;
+    overflow-wrap: anywhere;
+}
+
+.chapter-list a b {
+    font-size: 1.4rem;
+    font-weight: 400;
+}
+
+.chapter-list a:hover {
+    background: var(--charcoal);
+    color: var(--beige);
+}
+
+/* The direct child selector avoids relying on :has() for page headings. */
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    border-bottom: 1px solid var(--line);
+    padding: .7rem 0;
+    margin: 0 0 1.5rem;
+}
+
+#main > .section-head {
+    width: var(--page);
+    margin: 1.5rem auto 0;
+}
+
+.inner-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: clamp(1.5rem, 5vw, 4rem);
+    width: var(--page);
+    margin: 2rem auto clamp(3rem, 7vw, 6rem);
+}
+
+.inner-copy {
+    min-width: 0;
+    padding: 1rem 0;
+}
+
+.inner-copy h1 {
+    margin: 1rem 0 1.25rem;
+}
+
+.lead {
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+    line-height: 1.65;
+}
+
+.inner-art {
+    position: relative;
+    min-width: 0;
+}
+
+/* Natural image proportions prevent wide photographs being excessively enlarged or cropped. */
+
+.inner-art img {
+    width: 100%;
+    height: auto;
+}
+
+.art-caption {
+    position: static;
+    background: var(--paper);
+    padding: .6rem .75rem;
+    font-size: .8125rem;
+    line-height: 1.45;
+    letter-spacing: .06em;
+}
+
+.section,
+.section.dark {
+    width: var(--page);
+    margin: clamp(2rem, 4vw, 4rem) auto;
+    padding: clamp(1rem, 3vw, 2.5rem);
+    border-top: 1px solid var(--line);
+    background: var(--beige);
+}
+
+.section.dark {
+    background: var(--paper);
+}
+
+.section a:not(.cta):not(.btn):not(.button) {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    overflow-wrap: anywhere;
+}
+
+/* minmax(0, 1fr) lets grid columns shrink even when they contain long text. */
+
+.three,
+.two,
+.split,
+.tool-grid,
+.storyboard,
+.actions,
+.steps,
+.grid,
+.cards,
+.card-grid,
+.action-grid,
+.story-grid,
+.stats,
+.three-col,
+.two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+.three,
+.storyboard,
+.actions,
+.three-col {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.info-card,
+.card,
+.stat,
+.story-card,
+.action-card,
+.steps > div {
+    min-width: 0;
+    border-top: 1px solid var(--line);
+    padding: 1.25rem 0;
+}
+
+.info-card .micro,
+.story-card .micro,
+.steps .micro {
+    display: block;
+    margin-bottom: .6rem;
+}
+
+/* Underlined resource links are visually distinguishable from normal text. */
+
+.source-note {
+    margin-top: 1rem;
+    font-size: .875rem;
+    color: var(--muted);
+}
+
+.source-list > div,
+.source-list li {
+    border-top: 1px solid var(--line);
+    padding: 1.25rem 0;
+    overflow-wrap: anywhere;
+}
+
+.source-list h3 {
+    margin-top: .6rem;
+}
+
+.section img {
+    width: 100%;
+}
+
+.story-card img {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+}
+
+.actions {
+    margin-top: 1rem;
+}
+
+/* The video retains its 16:9 frame and native controls on all screen sizes. */
+
+.film-room {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.film-poster {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(26, 26, 26, .12);
+}
+
+.main-film {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: var(--charcoal);
+}
+
+.film-overlay {
+    background: var(--silver);
+    padding: clamp(1rem, 3vw, 2rem);
+}
+
+.film-overlay h2 {
+    margin: .6rem 0;
+}
+
+.film-description {
+    padding-top: 1.5rem;
+}
+
+/* These classes are toggled by the existing JavaScript, so keep their names unchanged. */
+
+.accordion-item {
+    margin: .5rem 0;
+}
+
+.accordion-toggle {
+    width: 100%;
+    justify-content: space-between;
+    text-align: left;
+}
+
+.accordion-toggle span {
+    flex-shrink: 0;
+}
+
+.accordion-panel {
+    padding: 1rem;
+    background: var(--beige);
+}
+
+.js .accordion-panel {
+    display: none;
+}
+
+.js .open .accordion-panel {
+    display: block;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin: 1.25rem 0;
+}
+
+.filter.selected,
+.selected {
+    background: var(--olive-dark);
+    color: var(--paper);
+    border: 2px solid var(--charcoal);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Form labels provide larger touch areas; fieldsets may shrink within the grid. */
+
+fieldset {
+    min-width: 0;
+    border: 1px solid var(--line);
+    padding: 1rem;
+    margin: 0 0 1rem;
+}
+
+legend {
+    max-width: 100%;
+    padding: 0 .25rem;
+    overflow-wrap: anywhere;
+}
+
+label {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    margin: .25rem .6rem .25rem 0;
+    cursor: pointer;
+}
+
+input[type='radio'],
+input[type='checkbox'] {
+    accent-color: var(--olive-dark);
+    width: 1.15rem;
+    height: 1.15rem;
+    flex: 0 0 auto;
+}
+
+.result {
+    border-left: 3px solid var(--red);
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--paper);
+}
+
+.pledges label {
+    display: flex;
+}
+
+.textlink {
+    margin-top: .5rem;
+}
+
+/* A flexible footer prevents the long brand name from extending past the screen. */
+
+.footer {
+    width: var(--page);
+    margin: 3rem auto 0;
+    padding: 2rem 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: .9375rem;
+}
+
+.footer > div {
+    min-width: 0;
+}
+
+.footbrand {
+    display: inline-block;
+    font-size: clamp(1.4rem, 2.5vw, 2.4rem);
+    margin-bottom: .8rem;
+}
+
+.footer a:not(.brand):not(.backtop) {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+
+.footer .micro {
+    margin-bottom: .5rem;
+}
+
+/* Content stays readable even if an observer fails or JavaScript is disabled. */
+
+.reveal {
+    opacity: 1;
+    transform: none;
+}
+
+/* A wider breakpoint also accommodates tablet landscape and longer fallback fonts. */
+
+@media (max-width: 75em) {
+
+    .header {
+        flex-wrap: wrap;
+    }
+
+    .header .brand {
+        flex: 1 1 0;
+    }
+
+    .js .menu-toggle {
+        display: inline-flex;
+        flex: 0 0 auto;
+    }
+
+    .nav {
+        flex: 1 0 100%;
+        flex-wrap: wrap;
+        gap: .25rem 1rem;
+    }
+
+    .js .nav {
+        display: none;
+    }
+
+    .js .nav.open {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        max-height: 55vh;
+        overflow-y: auto;
+    }
+
+    .nav a {
+        white-space: normal;
+    }
+
+    .edition {
+        display: none;
+    }
+
+    .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* At tablet portrait widths, image and text stack rather than squeeze side by side. */
+
+@media (max-width: 56.25em) {
+
+    :root {
+        --page: 92%;
+    }
+
+    .inner-hero,
+    .exhibit,
+    .split,
+    .tool-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero h1,
+    .hero-frame,
+    .hero-sub,
+    .hero-aside,
+    .hero-index,
+    .hero-kicker {
+        grid-column: 1;
+    }
+
+    .hero-kicker {
+        grid-row: 1;
+    }
+
+    .hero h1 {
+        grid-row: 2;
+    }
+
+    .hero-frame {
+        grid-row: 3;
+    }
+
+    .hero-sub {
+        grid-row: 4;
+    }
+
+    .hero-aside {
+        grid-row: 5;
+    }
+
+    .hero-index {
+        grid-row: 6;
+    }
+
+    .hero-aside .cta {
+        width: fit-content;
+    }
+
+    .inner-copy {
+        padding: 0;
+    }
+
+    .three,
+    .storyboard,
+    .actions,
+    .three-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile uses natural document flow and smaller headings without clipping text. */
+
+@media (max-width: 37.5em) {
+
+    :root {
+        --page: 92%;
+    }
+
+    html {
+        scroll-padding-top: 6rem;
+    }
+
+    .header {
+        position: relative;
+        top: auto;
+        margin-top: .75rem;
+        padding: .65rem .8rem;
+        gap: .75rem;
+    }
+
+    .header .brand {
+        font-size: 1.05rem;
+    }
+
+    .nav a {
+        padding: .65rem .25rem;
+    }
+
+    .hero {
+        padding: 1rem 0;
+        gap: .9rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(2rem, 9vw, 3rem);
+    }
+
+    h1 {
+        font-size: clamp(2rem, 8vw, 2.75rem);
+    }
+
+    h2,
+    .manifesto h2 {
+        font-size: clamp(1.9rem, 7vw, 2.6rem);
+    }
+
+    .hero-frame {
+        aspect-ratio: auto;
+    }
+
+    .hero-photo {
+        height: auto;
+        object-fit: contain;
+    }
+
+    .hero-sub {
+        font-size: 1.7rem;
+    }
+
+    .hero-aside .cta {
+        width: 100%;
+    }
+
+    .hero-aside .mono {
+        margin-bottom: .5rem;
+    }
+
+    .hero-index,
+    .section-head {
+        font-size: .8125rem;
+    }
+
+    .inner-hero {
+        margin: 1.25rem auto 2.5rem;
+        gap: 1rem;
+    }
+
+    .section {
+        padding: 1rem;
+    }
+
+    .three,
+    .two,
+    .split,
+    .tool-grid,
+    .storyboard,
+    .actions,
+    .steps,
+    .grid,
+    .cards,
+    .card-grid,
+    .action-grid,
+    .story-grid,
+    .stats,
+    .three-col,
+    .two-col,
+    .footer {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .chapter-list a {
+        gap: .65rem;
+        padding: 1rem .25rem;
+    }
+
+    .chapter-list a span {
+        font-size: clamp(1.4rem, 6vw, 2rem);
+    }
+
+    .footer {
+        gap: 1rem;
+        padding: 1.5rem 0;
+    }
+
+    .footbrand {
+        font-size: 1.6rem;
+    }
+
+    fieldset {
+        padding: .75rem;
+    }
+}
+
+/* Reduced motion respects system settings and removes nonessential transitions. */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
