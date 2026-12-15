@@ -17,7 +17,7 @@
 
   
   
-  // 2. Accordion
+  // 2. Accordion(faq boxes inspired !)
   document.querySelectorAll('.accordion-toggle').forEach(function (btn) {
     btn.onclick = function () {
       var parent = btn.parentNode;

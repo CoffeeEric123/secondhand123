@@ -3,6 +3,7 @@
 
 :root {
     /* Central variables keep all six pages consistent with the brand guide. */
+    /*substituion*/
     --charcoal: #1a1a1a;
     --beige: #d8d2c5;
     --olive: #5e634b;
@@ -119,6 +120,10 @@ small {
     color: var(--muted);
 }
 
+.logo{
+    width:80px;
+}
+
 .dot {
     display: inline-block;
     width: .5rem;
@@ -178,8 +183,9 @@ video:focus-visible {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    background: var(--beige);
+    background:rgb(216, 210, 197, 0.67) ;
     border: 1px solid var(--line);
+    backdrop-filter: blur(50px);
 }
 
 .brand {
@@ -796,11 +802,17 @@ input[type='checkbox'] {
     margin-bottom: .5rem;
 }
 
-/* Content stays readable even if an observer fails or JavaScript is disabled. */
+/*reveal, javascript is working, also connects to html card with reveal ids*/
 
 .reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
     opacity: 1;
-    transform: none;
+    transform: translateY(0);
 }
 
 /* A wider breakpoint also accommodates tablet landscape and longer fallback fonts. */
