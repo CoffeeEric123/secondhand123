@@ -171,6 +171,7 @@ video:focus-visible {
 }
 
 /* The navigation stays visible on desktop; a compact menu replaces it on tablets. */
+/*blur effects*/
 
 .header {
     position: sticky;
@@ -948,8 +949,7 @@ input[type='checkbox'] {
     }
 
     .header {
-        position: relative;
-        top: auto;
+
         margin-top: .75rem;
         padding: .65rem .8rem;
         gap: .75rem;
